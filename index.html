@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SoundWave Music - iOS Edition</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- Web App Capabilities (PWA) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05070b">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- iOS Status Bar Placeholder (Safe Area Spacer) -->
+  <div class="ios-safe-top"></div>
+
+  <!-- Background Glowing Aura (Apple Music Fluid Dynamic Backdrop) -->
+  <div class="dynamic-backdrop" id="fluid-backdrop"></div>
+  <div class="dynamic-backdrop-color" id="fluid-backdrop-color"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+
+    <!-- ─── HEADER / TOP BAR ─── -->
+    <header class="main-header">
+      <div class="header-logo">
+        <span class="logo-text">Sound<span class="logo-accent">Wave</span></span>
+      </div>
+      <div class="header-profile" onclick="openSwitchUserModal()">
+        <div class="profile-avatar" id="top-bar-avatar">
+          <i class="ri-user-smile-fill"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── CONTENT SCROLL AREA ─── -->
+    <main class="content-area" id="content-scroll">
+      
+      <!-- ─── HOME TAB ─── -->
+      <section id="tab-home" class="tab-view active">
+        <div class="welcome-banner">
+          <h1 id="home-greeting">Buenas tardes</h1>
+          <p class="subtitle">¿Qué te apetece escuchar hoy?</p>
+        </div>
+
+        <!-- Perfil Activo Corto -->
+        <div class="mini-profile-card">
+          <div class="mini-profile-avatar" id="mini-profile-avatar-icon">
+            <i class="ri-user-smile-fill"></i>
+          </div>
+          <div class="mini-profile-info">
+            <h4 id="mini-profile-name">Cargando perfil...</h4>
+            <p>Socio SoundWave Premium</p>
+          </div>
+          <button class="mini-profile-btn" onclick="openSwitchUserModal()"><i class="ri-swap-line"></i></button>
+        </div>
+
+        <!-- Curated Playlists (Spotify Style Horizontal Scroll) -->
+        <h2 class="section-title">Listas Especiales</h2>
+        <div class="horizontal-scroll">
+          <div class="playlist-card" onclick="loadCuratedPlaylist('top50')">
+            <div class="card-art-container">
+              <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=300&auto=format&fit=crop" class="card-art">
+              <div class="play-badge"><i class="ri-play-fill"></i></div>
+            </div>
+            <h3>Top 50 España</h3>
+            <p>Los éxitos virales del momento</p>
+          </div>
+
+          <div class="playlist-card" onclick="loadCuratedPlaylist('viral')">
+            <div class="card-art-container">
+              <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=300&auto=format&fit=crop" class="card-art">
+              <div class="play-badge"><i class="ri-play-fill"></i></div>
+            </div>
+            <h3>Éxitos Virales</h3>
+            <p>Tendencias globales y novedades</p>
+          </div>
+
+          <div class="playlist-card" onclick="loadCuratedPlaylist('friday')">
+            <div class="card-art-container">
+              <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=300&auto=format&fit=crop" class="card-art">
+              <div class="play-badge"><i class="ri-play-fill"></i></div>
+            </div>
+            <h3>Novedades Viernes</h3>
+            <p>Últimos lanzamientos mundiales</p>
+          </div>
+        </div>
+
+        <!-- On Repeat Top 50 (Custom History Playlist) -->
+        <div class="on-repeat-section" id="on-repeat-banner" style="display:none;" onclick="loadOnRepeatPlaylist()">
+          <div class="on-repeat-art">
+            <i class="ri-repeat-2-line"></i>
+          </div>
+          <div class="on-repeat-info">
+            <h3>En Bucle (Top 50)</h3>
+            <p id="on-repeat-songs-count">0 canciones que no paras de escuchar</p>
+          </div>
+          <i class="ri-arrow-right-s-line arrow"></i>
+        </div>
+
+        <!-- Moods & Genres (Apple Music Style Grid) -->
+        <h2 class="section-title">Estados de Ánimo</h2>
+        <div class="genre-grid">
+          <div class="genre-card gym" onclick="playGenreRadio('gym')">
+            <i class="ri-heart-pulse-fill"></i>
+            <span>Gym & Workout</span>
+          </div>
+          <div class="genre-card chill" onclick="playGenreRadio('chill')">
+            <i class="ri-music-2-fill"></i>
+            <span>Chill & Relax</span>
+          </div>
+          <div class="genre-card party" onclick="playGenreRadio('party')">
+            <i class="ri-cup-fill"></i>
+            <span>Fiesta Club</span>
+          </div>
+          <div class="genre-card study" onclick="playGenreRadio('study')">
+            <i class="ri-book-open-fill"></i>
+            <span>Enfoque</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SEARCH TAB ─── -->
+      <section id="tab-search" class="tab-view">
+        <div class="search-header-container">
+          <h1>Buscar</h1>
+          <div class="search-box">
+            <i class="ri-search-line"></i>
+            <input type="search" id="search-input" placeholder="Artistas, canciones o podcasts..." onkeydown="handleSearchInput(event)">
+          </div>
+        </div>
+
+        <!-- Search Results View -->
+        <div id="search-results-container" style="display: none;">
+          <h2 class="section-title" id="search-title-lbl">Resultados</h2>
+          <div class="song-list" id="search-results-list">
+            <!-- Dynamic search results -->
+          </div>
+        </div>
+
+        <!-- Trending Artists Selection -->
+        <div id="trending-search-view">
+          <h2 class="section-title">Artistas Populares</h2>
+          <div class="artist-scroller">
+            <div class="artist-circle-card" onclick="searchArtistDirectly('Bad Bunny')">
+              <img src="https://images.unsplash.com/photo-1549834185-bd9f078a5dfe?q=80&w=200&auto=format&fit=crop" class="artist-img">
+              <span>Bad Bunny</span>
+            </div>
+            <div class="artist-circle-card" onclick="searchArtistDirectly('Quevedo')">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop" class="artist-img">
+              <span>Quevedo</span>
+            </div>
+            <div class="artist-circle-card" onclick="searchArtistDirectly('Karol G')">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=200&auto=format&fit=crop" class="artist-img">
+              <span>Karol G</span>
+            </div>
+            <div class="artist-circle-card" onclick="searchArtistDirectly('Bizarrap')">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" class="artist-img">
+              <span>Bizarrap</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── LIBRARY TAB ─── -->
+      <section id="tab-library" class="tab-view">
+        <div class="library-header">
+          <h1>Biblioteca</h1>
+          <button class="icon-btn-add" onclick="openCreatePlaylistModal()"><i class="ri-add-line"></i></button>
+        </div>
+
+        <!-- Liked Songs Quick Card -->
+        <div class="liked-songs-hero" onclick="loadLikedSongsPlaylist()">
+          <div class="liked-badge-large">
+            <i class="ri-heart-fill"></i>
+          </div>
+          <div class="liked-hero-info">
+            <h2>Tus Me Gusta</h2>
+            <p id="liked-count-lbl">0 canciones guardadas</p>
+          </div>
+          <button class="liked-play-btn"><i class="ri-play-fill"></i></button>
+        </div>
+
+        <!-- Custom Playlists Scroller -->
+        <div class="library-playlists-section">
+          <div class="section-header-row">
+            <h2 class="section-title">Playlists Creadas</h2>
+          </div>
+          <div class="playlists-vertical-list" id="library-playlists-list">
+            <!-- Dynamic Custom Playlists list -->
+          </div>
+        </div>
+
+        <!-- External Sync Section (TuneMyMusic & Soundiiz iOS UI) -->
+        <div class="external-sync-card">
+          <h3 style="color:#c084fc; display:flex; align-items:center; gap:8px; margin-bottom:8px;"><i class="ri-folder-transfer-fill"></i> Migración Externa</h3>
+          <p style="color:var(--text-subdued); font-size:13px; line-height:1.4; margin-bottom:12px;">Transfiere al instante tus playlists de Spotify, Apple Music o Tidal a SoundWave cargando tus archivos exportados.</p>
+          <button class="sync-action-btn" onclick="openExternalMigrationModal()"><i class="ri-rocket-2-line"></i> Abrir Migrador de Playlists</button>
+        </div>
+
+
+        <!-- Dangerous Factory Reset Button -->
+        <div style="margin-top: 40px; padding: 0 16px;">
+          <button class="danger-btn" onclick="factoryResetApp()"><i class="ri-refresh-line"></i> Restablecer Aplicación</button>
+        </div>
+      </section>
+
+      <!-- ─── INDIVIDUAL PLAYLIST DETAIL VIEW ─── -->
+      <section id="playlist-detail-view" style="display: none;">
+        <div class="playlist-header-back">
+          <button class="back-btn" onclick="goBackToPreviousTab()"><i class="ri-arrow-left-s-line"></i> Atrás</button>
+        </div>
+        
+        <div class="playlist-detail-meta">
+          <div class="playlist-detail-art-container">
+            <img src="" id="pl-detail-art" class="playlist-detail-art">
+          </div>
+          <h2 id="pl-detail-name">Nombre de Playlist</h2>
+          <p id="pl-detail-count" class="playlist-detail-sub">0 canciones</p>
+          <div class="playlist-detail-actions">
+            <button class="play-btn-circle-large" id="pl-play-all-btn" onclick="playCurrentPlaylistQueue()"><i class="ri-play-fill"></i> Reproducir</button>
+            <button class="icon-btn-circle" id="pl-settings-btn" onclick="openPlaylistSettingsModal()"><i class="ri-settings-4-line"></i></button>
+          </div>
+        </div>
+
+        <div class="song-list" id="pl-detail-songs-list">
+          <!-- Dynamic tracks inside active playlist -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ─── FLOATING MINI-PLAYER BAR ─── -->
+    <div class="mini-player-bar" id="mini-player" style="display: none;" onclick="expandFullscreenPlayer()">
+      <div class="mini-progress-track">
+        <div class="mini-progress-fill" id="mini-progress-fill"></div>
+      </div>
+      <img src="" id="mini-art" class="mini-art">
+      <div class="mini-info">
+        <span class="mini-title" id="mini-title">Título</span>
+        <span class="mini-artist" id="mini-artist">Artista</span>
+      </div>
+      <div class="mini-controls" onclick="event.stopPropagation()">
+        <button class="mini-control-btn" id="mini-play-btn" onclick="togglePlay()"><i class="ri-play-fill"></i></button>
+        <button class="mini-control-btn" onclick="playNextSong()"><i class="ri-skip-forward-fill"></i></button>
+      </div>
+    </div>
+
+    <!-- ─── APP NAVIGATION TAB BAR (iOS Bottom Style) ─── -->
+    <nav class="bottom-tab-bar">
+      <div class="tab-item active" onclick="switchTab('home')" id="tab-btn-home">
+        <i class="ri-home-5-line"></i>
+        <span>Inicio</span>
+      </div>
+      <div class="tab-item" onclick="switchTab('search')" id="tab-btn-search">
+        <i class="ri-search-line"></i>
+        <span>Buscar</span>
+      </div>
+      <div class="tab-item" onclick="switchTab('library')" id="tab-btn-library">
+        <i class="ri-music-2-line"></i>
+        <span>Biblioteca</span>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ─── FULLSCREEN PLAYER PAGE (Apple Music iOS Sheet) ─── -->
+  <div class="fullscreen-player-sheet" id="fullscreen-player">
+    <div class="sheet-safe-top"></div>
+    <div class="sheet-drag-indicator" onclick="minimizeFullscreenPlayer()"></div>
+    
+    <!-- Player Sheet Header -->
+    <header class="sheet-header">
+      <button class="sheet-back-btn" onclick="minimizeFullscreenPlayer()"><i class="ri-arrow-down-s-line"></i></button>
+      <span class="sheet-header-title">Sonando Ahora</span>
+      <button class="sheet-menu-btn" onclick="openSaveToPlaylistModal(null)"><i class="ri-add-line"></i></button>
+    </header>
+
+    <!-- Album Art & Controls Panel -->
+    <div class="sheet-player-body">
+      
+      <!-- Slide panels (Album Art OR Sync Lyrics) -->
+      <div class="player-center-panel">
+        
+        <!-- PANEL A: Album Art -->
+        <div class="panel-album-art active" id="player-art-panel">
+          <div class="large-artwork-container">
+            <img src="" id="player-large-art" class="large-artwork">
+          </div>
+        </div>
+
+        <!-- PANEL B: Synchronized Lyrics Panel -->
+        <div class="panel-lyrics" id="player-lyrics-panel">
+          <div class="lyrics-scroll-container" id="lyrics-scroll-area">
+            <!-- Dynamic lyrics loaded on repeat -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Song Title, Artist and Favorite Button -->
+      <div class="song-meta-row">
+        <div class="meta-texts">
+          <h2 id="player-song-title">Título</h2>
+          <p id="player-song-artist">Artista</p>
+        </div>
+        <button class="fav-action-btn" id="player-fav-btn" onclick="toggleFavoriteFromPlayer()"><i class="ri-heart-line"></i></button>
+      </div>
+
+      <!-- iOS Style Progress Bar -->
+      <div class="ios-progress-box">
+        <div class="progress-bar-container" id="player-progress-bar" onmousedown="handleProgressDrag(event)">
+          <div class="progress-fill-bar" id="player-progress-fill"></div>
+        </div>
+        <div class="duration-labels">
+          <span id="player-current-time">0:00</span>
+          <span id="player-total-duration">3:00</span>
+        </div>
+      </div>
+
+      <!-- Player Controls Row -->
+      <div class="player-controls-row">
+        <button class="shuffle-btn" id="player-shuffle-btn" onclick="toggleShuffle()"><i class="ri-shuffle-line"></i></button>
+        <button class="prev-btn" onclick="playPreviousSong()"><i class="ri-skip-back-fill"></i></button>
+        <button class="play-pause-btn" id="player-play-btn" onclick="togglePlay()"><i class="ri-play-fill"></i></button>
+        <button class="next-btn" onclick="playNextSong()"><i class="ri-skip-forward-fill"></i></button>
+        <button class="repeat-btn" id="player-repeat-btn" onclick="toggleRepeat()"><i class="ri-repeat-2-line"></i></button>
+      </div>
+
+      <!-- Integrated Volume & Toggle Panel (Apple Music Floating Style) -->
+      <div class="player-footer-actions">
+        <div class="volume-slider-box">
+          <i class="ri-volume-mute-line"></i>
+          <div class="volume-bar-track" id="player-volume-bar" onmousedown="handleVolumeDrag(event)">
+            <div class="volume-bar-fill" id="player-volume-fill"></div>
+          </div>
+          <i class="ri-volume-up-line"></i>
+        </div>
+
+        <div class="footer-buttons-row">
+          <button class="footer-icon-btn" id="lyrics-toggle-btn" onclick="toggleLyricsPanel()"><i class="ri-chat-1-line"></i></button>
+          <button class="footer-icon-btn" onclick="openSaveToPlaylistModal(null)"><i class="ri-folder-add-line"></i></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── MODAL: SWITCH LOCAL PROFILE & ONBOARDING ─── -->
+  <div class="modal-overlay" id="switch-user-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h3>Cambiar Perfil</h3>
+        <button class="close-btn" onclick="closeSwitchUserModal()"><i class="ri-close-line"></i></button>
+      </div>
+      <p class="modal-desc">Elige un perfil para sincronizar tus canciones y playlists locales de forma privada.</p>
+      
+      <div class="profiles-grid" id="modal-profiles-grid">
+        <!-- Dynamic Profile Cards -->
+      </div>
+
+      <button class="action-btn-primary" onclick="openCreateUserModal()"><i class="ri-user-add-line"></i> Crear Nuevo Perfil</button>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: CREATE PROFILE ONBOARDING ─── -->
+  <div class="modal-overlay" id="create-user-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h3>Crear Perfil</h3>
+        <button class="close-btn" onclick="closeCreateUserModal()"><i class="ri-close-line"></i></button>
+      </div>
+      <p class="modal-desc">Elige un avatar, tu color de acento favorito y escribe tu nombre de usuario.</p>
+      
+      <input type="text" id="create-username-input" class="text-input" placeholder="Nombre (máx 20 caracteres)...">
+
+      <div class="color-selector">
+        <label>Elige Color de Acento:</label>
+        <div class="color-picker-grid" id="create-color-grid">
+          <div class="color-circle active" style="background:#57abfe; color:#57abfe;" onclick="selectOnboardColor(this, '#57abfe')"></div>
+          <div class="color-circle" style="background:#a855f7; color:#a855f7;" onclick="selectOnboardColor(this, '#a855f7')"></div>
+          <div class="color-circle" style="background:#10b981; color:#10b981;" onclick="selectOnboardColor(this, '#10b981')"></div>
+          <div class="color-circle" style="background:#f43f5e; color:#f43f5e;" onclick="selectOnboardColor(this, '#f43f5e')"></div>
+          <div class="color-circle" style="background:#eab308; color:#eab308;" onclick="selectOnboardColor(this, '#eab308')"></div>
+        </div>
+      </div>
+
+      <div class="avatar-selector">
+        <label>Elige Avatar:</label>
+        <div class="avatar-picker-grid" id="create-avatar-grid">
+          <div class="avatar-circle active" data-icon="ri-user-smile-fill" onclick="selectOnboardAvatar(this)"><i class="ri-user-smile-fill"></i></div>
+          <div class="avatar-circle" data-icon="ri-customer-service-fill" onclick="selectOnboardAvatar(this)"><i class="ri-customer-service-fill"></i></div>
+          <div class="avatar-circle" data-icon="ri-headphone-fill" onclick="selectOnboardAvatar(this)"><i class="ri-headphone-fill"></i></div>
+          <div class="avatar-circle" data-icon="ri-music-fill" onclick="selectOnboardAvatar(this)"><i class="ri-music-fill"></i></div>
+          <div class="avatar-circle" data-icon="ri-star-fill" onclick="selectOnboardAvatar(this)"><i class="ri-star-fill"></i></div>
+        </div>
+      </div>
+
+      <button class="action-btn-primary" onclick="executeCreateProfile()"><i class="ri-check-line"></i> Crear Perfil</button>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: SAVE SONG TO PLAYLIST ─── -->
+  <div class="modal-overlay" id="save-playlist-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h3>Añadir a Playlist</h3>
+        <button class="close-btn" onclick="closeSaveToPlaylistModal()"><i class="ri-close-line"></i></button>
+      </div>
+      
+      <div class="modal-playlists-list" id="modal-save-playlists-container">
+        <!-- Dynamic playlists rows to add song -->
+      </div>
+      
+      <button class="action-btn-primary" onclick="openCreatePlaylistModal()"><i class="ri-add-line"></i> Crear Nueva Playlist</button>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: CREATE PLAYLIST ─── -->
+  <div class="modal-overlay" id="create-playlist-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h3>Crear Playlist</h3>
+        <button class="close-btn" onclick="closeCreatePlaylistModal()"><i class="ri-close-line"></i></button>
+      </div>
+      
+      <div class="input-group">
+        <label>Nombre de la lista:</label>
+        <input type="text" id="create-pl-name" class="text-input" placeholder="Mi Playlist Favorita...">
+      </div>
+
+      <div class="input-group">
+        <label>URL de Portada (Opcional):</label>
+        <input type="url" id="create-pl-cover" class="text-input" placeholder="https://unsplash.com/...">
+      </div>
+
+      <button class="action-btn-primary" onclick="executeCreatePlaylist()"><i class="ri-check-line"></i> Crear</button>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: PLAYLIST SETTINGS / EDIT / DELETE ─── -->
+  <div class="modal-overlay" id="playlist-settings-modal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header-row">
+        <h3>Ajustes de Playlist</h3>
+        <button class="close-btn" onclick="closePlaylistSettingsModal()"><i class="ri-close-line"></i></button>
+      </div>
+      
+      <div class="input-group">
+        <label>Nombre de la lista:</label>
+        <input type="text" id="edit-pl-name" class="text-input">
+      </div>
+
+      <div class="input-group">
+        <label>URL de Portada:</label>
+        <input type="url" id="edit-pl-cover" class="text-input">
+      </div>
+
+      <button class="action-btn-primary" onclick="executeSavePlaylistSettings()"><i class="ri-save-line"></i> Guardar Ajustes</button>
+      <button class="action-btn-danger" style="margin-top:12px;" onclick="executeDeletePlaylist()"><i class="ri-delete-bin-line"></i> Eliminar Playlist</button>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: EXTERNAL MIGRATION / SYNC ─── -->
+  <div class="modal-overlay" id="external-migration-modal" style="display: none;">
+    <div class="modal-card" style="max-width: 600px;">
+      <div class="modal-header-row">
+        <h3>Migración Externa</h3>
+        <button class="close-btn" onclick="closeExternalMigrationModal()"><i class="ri-close-line"></i></button>
+      </div>
+      <p class="modal-desc">Obtén tus listas de Spotify, Apple Music o Tidal a través de plataformas gratuitas como TuneMyMusic o Soundiiz y carga tus canciones aquí de una sola oleada.</p>
+      
+      <div class="migration-services-row">
+        <a href="https://www.tunemymusic.com/es/" target="_blank" class="service-link"><i class="ri-external-link-line"></i> TuneMyMusic</a>
+        <a href="https://soundiiz.com/es/" target="_blank" class="service-link"><i class="ri-external-link-line"></i> Soundiiz</a>
+        <a href="https://exportify.net/" target="_blank" class="service-link"><i class="ri-external-link-line"></i> Exportify</a>
+      </div>
+
+      <div class="input-group">
+        <label>1. Carga tu archivo exportado (.txt, .json, .csv):</label>
+        <input type="file" id="migration-file-input" style="display:none;" onchange="handleMigrationFileSelect(event)">
+        <button class="file-picker-trigger" onclick="document.getElementById('migration-file-input').click()"><i class="ri-upload-2-line"></i> <span id="migration-file-lbl">Seleccionar Archivo</span></button>
+      </div>
+
+      <div class="input-group">
+        <label>O pega las canciones directamente abajo:</label>
+        <textarea id="migration-text-input" rows="5" class="text-input" placeholder="Artista - Canción (línea por línea)..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Nombre de la lista migrada:</label>
+        <input type="text" id="migration-playlist-name" class="text-input" value="Mi Playlist Migrada">
+      </div>
+
+      <button class="action-btn-primary" onclick="executeExternalMigration()"><i class="ri-flashlight-fill"></i> Procesar y Migrar Música</button>
+
+      <!-- Progress bar inside migration -->
+      <div class="migration-progress-box" id="migration-status-box" style="display:none;">
+        <span id="migration-status-text">Procesando...</span>
+        <div class="progress-bar-container">
+          <div class="progress-fill-bar" id="migration-progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safe Bottom Area spacer for Home Indicator -->
+  <div class="ios-safe-bottom"></div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="main-audio"></audio>
+
+  <!-- JS Controller Logic -->
+  <script src="app.js"></script>
+
+  <!-- Register PWA Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('PWA Service Worker registrado con éxito.'))
+        .catch(err => console.error('Error al registrar Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
